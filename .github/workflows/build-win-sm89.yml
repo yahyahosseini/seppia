@@ -1,0 +1,32 @@
+name: Build Seppia Windows sm89 (Patched)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-sm89:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup CUDA 12.8
+        uses: Jimver/cuda-toolkit@v0.2.21
+        with:
+          cuda: '12.8.0'
+          sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand_dev", "cusolver_dev", "cusparse_dev"]'
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure & Build sm89
+        shell: cmd
+        run: |
+          cmake --preset sm89 -DSEPPIA_BUILD_TESTS=OFF
+          cmake --build --preset sm89 --target seppia -j
+
+      - name: Upload seppia.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: seppia-win-sm89-patched
+          path: build/sm89/seppia.exe
