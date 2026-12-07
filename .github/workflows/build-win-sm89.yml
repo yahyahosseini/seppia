@@ -17,7 +17,8 @@ jobs:
         run: |
           set -euo pipefail
           cp src/models/qwen4/moe_host.cpp /tmp/moe_host.cpp
-          git checkout v0.5.0
+          git fetch --depth 1 https://github.com/sfumato-ai/seppia.git tag v0.5.0
+          git checkout FETCH_HEAD
           cp /tmp/moe_host.cpp src/models/qwen4/moe_host.cpp
 
       - name: Install Windows CUDA 12.8.1 Toolkit
