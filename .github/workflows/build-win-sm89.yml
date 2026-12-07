@@ -23,7 +23,7 @@ jobs:
         shell: cmd
         run: |
           cmake --preset sm89 -DSEPPIA_BUILD_TESTS=OFF
-          cmake --build --preset sm89 --target seppia -j
+          cmake --build --preset sm89 --target seppia -j 2
 
       - name: Upload seppia.exe
         uses: actions/upload-artifact@v4
